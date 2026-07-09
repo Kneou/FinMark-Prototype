@@ -1,0 +1,199 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f8;
+}
+
+/* ---------------- LOGIN ---------------- */
+
+.login-body{
+    background:#2b6cb0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-container{
+    width:400px;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.login-container h1{
+    color:#17375E;
+}
+
+.subtitle{
+    color:#666;
+    margin:10px 0;
+}
+
+.description{
+    color:#888;
+    font-size:14px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#17375E;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#244d7a;
+}
+
+#message{
+    margin-top:15px;
+    text-align:center;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+
+.dashboard-body{
+    display:flex;
+    background:#edf2f7;
+    min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    background:#17375E;
+    color:white;
+    padding:25px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:14px;
+    margin:8px 0;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.sidebar li:hover,
+.sidebar .active{
+    background:#295f9e;
+}
+
+.sidebar button{
+    margin-top:30px;
+}
+
+/* Main */
+
+.main-content{
+    flex:1;
+    padding:35px;
+}
+
+.main-content h1{
+    color:#17375E;
+    margin-bottom:10px;
+}
+
+.main-content p{
+    color:#666;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 12px rgba(0,0,0,.08);
+}
+
+.card h3{
+    color:#666;
+    margin-bottom:12px;
+}
+
+.card h2{
+    color:#17375E;
+    font-size:32px;
+}
+
+.card p{
+    margin-top:10px;
+    color:green;
+}
+
+/* Panels */
+
+.panel{
+    margin-top:30px;
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 5px 12px rgba(0,0,0,.08);
+}
+
+.panel h2{
+    color:#17375E;
+    margin-bottom:20px;
+}
+
+.panel table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.panel td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.panel ul{
+    padding-left:20px;
+}
+
+.panel li{
+    margin:10px 0;
+}
