@@ -1,147 +1,71 @@
-// ==============================
-// FinMark Dashboard Script
-// ==============================
+window.addEventListener('DOMContentLoaded', () => {
+  const role = localStorage.getItem('role');
+  const email = localStorage.getItem('email');
+  const fullname = localStorage.getItem('fullname') || email;
 
-// Get user information
-const role = localStorage.getItem("role") || "Guest";
-const email = localStorage.getItem("email") || "guest@finmark.com";
+  if (!role || !email) {
+    window.location.href = 'index.html';
+    return;
+  }
 
-// Welcome Message
-const welcome = document.getElementById("welcomeUser");
+  const welcome = document.getElementById('welcomeUser');
+  if (welcome) {
+    welcome.innerHTML = `Welcome back, <strong>${role}</strong> (${fullname}) 👋`;
+  }
 
-if (welcome) {
-    welcome.innerHTML = `Welcome back, <strong>${role}</strong> (${email}) 👋`;
-}
-
-// ------------------------------------
-// Logout Button
-// ------------------------------------
-const logoutBtn = document.getElementById("logoutBtn");
-
-if (logoutBtn) {
-    logoutBtn.addEventListener("click", function () {
-
-        const answer = confirm("Are you sure you want to sign out?");
-
-        if (answer) {
-
-            localStorage.clear();
-
-            window.location.href = "index.html";
-
-        }
-
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      if (confirm('Are you sure you want to sign out?')) {
+        localStorage.clear();
+        window.location.href = 'index.html';
+      }
     });
-}
+  }
 
-// ------------------------------------
-// Sidebar Active Menu
-// ------------------------------------
-const menuItems = document.querySelectorAll(".sidebar li");
-
-menuItems.forEach(function (item) {
-
-    item.addEventListener("click", function () {
-
-        menuItems.forEach(function (li) {
-            li.classList.remove("active");
-        });
-
-        this.classList.add("active");
-
+  const menuItems = document.querySelectorAll('.sidebar li');
+  menuItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      menuItems.forEach((li) => li.classList.remove('active'));
+      item.classList.add('active');
     });
+  });
 
-});
-
-// ------------------------------------
-// Card Click Animation
-// ------------------------------------
-const cards = document.querySelectorAll(".card");
-
-cards.forEach(function (card) {
-
-    card.addEventListener("click", function () {
-
-        this.style.transform = "scale(0.97)";
-
-        setTimeout(() => {
-            this.style.transform = "scale(1)";
-        }, 150);
-
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      card.style.transform = 'scale(0.97)';
+      setTimeout(() => {
+        card.style.transform = 'scale(1)';
+      }, 150);
     });
+  });
 
-});
+  const notifications = document.querySelectorAll('.panel ul li');
+  notifications.forEach((item) => {
+    item.addEventListener('click', () => alert(item.innerText));
+  });
 
-// ------------------------------------
-// Notification Click
-// ------------------------------------
-const notifications = document.querySelectorAll(".panel ul li");
-
-notifications.forEach(function (item) {
-
-    item.addEventListener("click", function () {
-
-        alert(this.innerText);
-
+  const rows = document.querySelectorAll('table tr');
+  rows.forEach((row) => {
+    row.addEventListener('mouseenter', () => {
+      row.style.background = '#eef4ff';
     });
-
-});
-
-// ------------------------------------
-// Table Hover Effect
-// ------------------------------------
-const rows = document.querySelectorAll("table tr");
-
-rows.forEach(function (row) {
-
-    row.addEventListener("mouseenter", function () {
-
-        this.style.background = "#eef4ff";
-
+    row.addEventListener('mouseleave', () => {
+      row.style.background = '';
     });
+  });
 
-    row.addEventListener("mouseleave", function () {
+  const clock = document.getElementById('clock');
+  const updateClock = () => {
+    if (clock) clock.textContent = new Date().toLocaleString();
+  };
+  updateClock();
+  setInterval(updateClock, 1000);
 
-        this.style.background = "";
-
-    });
-
-});
-
-// ------------------------------------
-// Live Date & Time
-// ------------------------------------
-const clock = document.getElementById("clock");
-
-function updateClock() {
-
-    if (clock) {
-
-        const now = new Date();
-
-        clock.innerHTML = now.toLocaleString();
-
-    }
-
-}
-
-updateClock();
-
-setInterval(updateClock, 1000);
-
-// ------------------------------------
-// Fade In Animation
-// ------------------------------------
-document.addEventListener("DOMContentLoaded", () => {
-
-    document.body.style.opacity = "0";
-
-    setTimeout(() => {
-
-        document.body.style.transition = "opacity .6s";
-
-        document.body.style.opacity = "1";
-
-    }, 100);
-
+  document.body.style.opacity = '0';
+  setTimeout(() => {
+    document.body.style.transition = 'opacity .6s';
+    document.body.style.opacity = '1';
+  }, 100);
 });

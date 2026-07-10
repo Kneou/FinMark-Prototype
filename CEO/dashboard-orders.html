@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders | FinMark</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-body">
+
+<div class="sidebar">
+    <h2>FinMark</h2>
+    <ul>
+        <li><a href="dashboard-ceo.html">🏠 Executive Dashboard</a></li>
+        <li><a href="../Analytics/dashboard-analytics.html">📈 Company Performance</a></li>
+        <li class="active"><a href="dashboard-orders.html">🧾 Orders</a></li>
+        <li><a href="dashboard-service-packages.html">📦 Service Packages</a></li>
+        <li><a href="../Finance/dashboard-finance.html">💰 Revenue</a></li>
+        <li><a href="../Employee/dashboard-employee.html">👥 Customers</a></li>
+    </ul>
+    <button id="logoutBtn">Sign Out</button>
+</div>
+
+<div class="main-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:16px;">
+        <div>
+            <h1>Order Management</h1>
+            <p>Track orders, create new bookings, and manage order status from a dedicated page.</p>
+        </div>
+        <div>
+            <h3>Executive</h3>
+            <p>ceo@finmark.com</p>
+        </div>
+    </div>
+
+    <div style="margin-bottom:20px;"><button id="backToDashboardBtn" type="button" class="secondary-button">← Back to Executive Dashboard</button></div>
+
+<div class="panel panel-grid">
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <h2>Current Orders</h2>
+                <button id="refreshOrdersBtn" class="secondary-button">Refresh Orders</button>
+            </div>
+            <div id="ordersContainer">Loading orders…</div>
+        </div>
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <h2>Create New Order</h2>
+            </div>
+            <div class="order-form">
+                <label for="orderUserId">User ID *</label>
+                <input id="orderUserId" type="number" placeholder="Enter user ID" min="1" />
+
+                <label for="orderTotal">Order Amount (PHP) *</label>
+                <input id="orderTotal" type="number" step="0.01" min="0.01" placeholder="1250.00" />
+
+                <label for="orderStatus">Order Status *</label>
+                <select id="orderStatus">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="active">Active</option>
+                </select>
+
+                <label for="orderNotes">Notes</label>
+                <textarea id="orderNotes" rows="3" placeholder="Optional internal notes"></textarea>
+
+                <div class="order-actions">
+                    <button id="cancelOrderBtn" type="button" class="secondary-button">Clear</button>
+                    <button id="createOrderBtn" class="primary-button">Create Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/dashboard-orders.js"></script>
+<script>
+  document.getElementById('backToDashboardBtn')?.addEventListener('click', () => {
+    window.location.href = './dashboard-ceo.html';
+  });
+</script>
+</body>
+</html>

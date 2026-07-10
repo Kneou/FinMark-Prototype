@@ -58,17 +58,60 @@ select{
 
 button{
     width:100%;
-    padding:12px;
+    padding:14px;
     margin-top:20px;
     background:#17375E;
     color:white;
     border:none;
-    border-radius:8px;
+    border-radius:10px;
     cursor:pointer;
+    font-weight:700;
+    transition:transform .15s ease, background .15s ease;
 }
 
 button:hover{
     background:#244d7a;
+    transform:translateY(-1px);
+}
+
+.primary-button,
+a.primary-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:auto;
+    padding:12px 18px;
+    background:#17375E;
+    color:white;
+    border:none;
+    border-radius:10px;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .15s ease, transform .15s ease;
+}
+
+.primary-button:hover,
+a.primary-button:hover{
+    background:#244d7a;
+}
+
+.secondary-button,
+a.secondary-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:auto;
+    padding:12px 18px;
+    background:#eff6ff;
+    color:#17375E;
+    border:1px solid #17375E;
+    margin-top:0;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.secondary-button:hover{
+    background:#dbeafe;
 }
 
 #message{
@@ -123,6 +166,8 @@ button:hover{
 .main-content{
     flex:1;
     padding:35px;
+    max-width:1300px;
+    margin:0 auto;
 }
 
 .main-content h1{
@@ -170,9 +215,37 @@ button:hover{
 .panel{
     margin-top:30px;
     background:white;
-    border-radius:12px;
+    border-radius:20px;
     padding:25px;
-    box-shadow:0 5px 12px rgba(0,0,0,.08);
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+.panel-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:24px;
+    align-items:start;
+}
+
+.panel-left,
+.panel-right{
+    padding:24px;
+    background:#ffffff;
+    border-radius:20px;
+    box-shadow:0 5px 18px rgba(0,0,0,.06);
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.panel-header h2{
+    color:#17375E;
+    margin:0;
+    font-size:1.3rem;
 }
 
 .panel h2{
@@ -187,7 +260,7 @@ button:hover{
 
 .panel td{
     padding:12px;
-    border-bottom:1px solid #ddd;
+    border-bottom:1px solid #e5e7eb;
 }
 
 .panel ul{
@@ -196,4 +269,116 @@ button:hover{
 
 .panel li{
     margin:10px 0;
+}
+
+.order-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.order-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:18px;
+}
+
+.orders-table th,
+.orders-table td{
+    padding:14px 16px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.orders-table th{
+    background:#f8fafc;
+    color:#334155;
+    font-weight:700;
+}
+
+.orders-table tr:hover{
+    background:#f8fbff;
+}
+
+.orders-table button{
+    width:auto;
+    padding:8px 14px;
+    font-size:0.95rem;
+    border-radius:10px;
+}
+
+.sidebar{
+    width:280px;
+    background:linear-gradient(180deg, #17375E 0%, #1e4c84 100%);
+    color:white;
+    padding:32px 26px;
+}
+
+.sidebar h2{
+    text-align:left;
+    margin-bottom:30px;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+.sidebar li{
+    padding:16px 18px;
+    margin:10px 0;
+    border-radius:14px;
+}
+
+.sidebar li:hover,
+.sidebar .active{
+    background:rgba(255,255,255,.12);
+}
+
+.sidebar button{
+    width:100%;
+    margin-top:34px;
+}
+
+.main-content{
+    flex:1;
+    padding:35px 40px;
+    max-width:1400px;
+    margin:0 auto;
+}
+
+.panel-left,
+.panel-right{
+    box-shadow:0 10px 30px rgba(15,23,42,.08);
+}
+
+.panel-header{
+    border-bottom:1px solid #e5e7eb;
+    padding-bottom:16px;
+    margin-bottom:22px;
+}
+
+.panel-header button{
+    width:auto;
+}
+
+input,
+select{
+    width:100%;
+    padding:14px;
+    margin-top:5px;
+    border:1px solid #d1d5db;
+    border-radius:14px;
+    background:#f8fafc;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#60a5fa;
+    box-shadow:0 0 0 3px rgba(96,165,250,.18);
 }

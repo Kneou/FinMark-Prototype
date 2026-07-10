@@ -1,130 +1,80 @@
-const users = {
-    "CEO": {
-        email: "ceo@finmark.com",
-        password: "CEO123",
-        mfa: "111111"
-    },
+window.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('loginForm');
+  const message = document.getElementById('message');
 
-    "Finance": {
-        email: "finance@finmark.com",
-        password: "FIN123",
-        mfa: "222222"
-    },
+  const setMessage = (text, color = 'red') => {
+    if (!message) return;
+    message.style.color = color;
+    message.textContent = text;
+  };
 
-    "Marketing": {
-        email: "marketing@finmark.com",
-        password: "MKT123",
-        mfa: "333333"
-    },
+  const redirectToDashboard = (role) => {
+    const targets = {
+      CEO: 'CEO/dashboard-ceo.html',
+      Finance: 'Finance/dashboard-finance.html',
+      Marketing: 'Marketing/dashboard-marketing.html',
+      'Data Analyst': 'Analytics/dashboard-analytics.html',
+      'IT Administrator': 'IT/dashboard-it.html',
+      Employee: 'Employee/dashboard-employee.html'
+    };
 
-    "Data Analyst": {
-        email: "analytics@finmark.com",
-        password: "DATA123",
-        mfa: "444444"
-    },
+    window.location.href = targets[role] || 'index.html';
+  };
 
-    "IT Administrator": {
-        email: "it@finmark.com",
-        password: "IT123",
-        mfa: "555555"
-    },
+  const validateForm = ({ role, email, password, mfa }) => {
+    if (!role) return 'Please select your role.';
+    if (!email) return 'Please enter your email.';
+    if (!password) return 'Please enter your password.';
+    if (!mfa) return 'Please enter your MFA code.';
+    return null;
+  };
 
-    "Employee": {
-        email: "employee@finmark.com",
-        password: "EMP123",
-        mfa: "666666"
-    }
-};
+  const login = async (payload) => {
+    try {
+      const response = await fetch('api/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
 
-document.getElementById("loginForm").addEventListener("submit", function (e) {
+      const data = await response.json();
 
-    e.preventDefault();
-
-    const role = document.getElementById("role").value;
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
-    const mfa = document.getElementById("mfa").value.trim();
-
-    const message = document.getElementById("message");
-
-    message.style.color = "red";
-
-    // Validation
-    if (role === "") {
-        message.innerHTML = "Please select your role.";
+      if (!data.success) {
+        setMessage(data.message || 'Invalid login credentials.');
         return;
+      }
+
+      localStorage.setItem('role', payload.role);
+      localStorage.setItem('email', payload.email);
+      localStorage.setItem('fullname', data.user.fullname || payload.email);
+
+      setMessage('Login successful. Redirecting...', 'green');
+      setTimeout(() => redirectToDashboard(payload.role), 800);
+    } catch (error) {
+      console.error('Login error', error);
+      setMessage('Unable to connect to the login server. Please try again.');
+    }
+  };
+
+  if (!loginForm) return;
+
+  loginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const formData = {
+      role: document.getElementById('role').value,
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value.trim(),
+      mfa: document.getElementById('mfa').value.trim()
+    };
+
+    const error = validateForm(formData);
+    if (error) {
+      setMessage(error);
+      return;
     }
 
-    if (email === "") {
-        message.innerHTML = "Please enter your email.";
-        return;
-    }
-
-    if (password === "") {
-        message.innerHTML = "Please enter your password.";
-        return;
-    }
-
-    if (mfa === "") {
-        message.innerHTML = "Please enter your MFA code.";
-        return;
-    }
-
-    const user = users[role];
-
-    if (!user) {
-        message.innerHTML = "Invalid role selected.";
-        return;
-    }
-
-    if (
-        email !== user.email ||
-        password !== user.password ||
-        mfa !== user.mfa
-    ) {
-        message.innerHTML = "Invalid email, password, or MFA code.";
-        return;
-    }
-
-    // Save login information
-    localStorage.setItem("role", role);
-    localStorage.setItem("email", email);
-
-    message.style.color = "green";
-    message.innerHTML = "Login Successful! Redirecting...";
-
-    setTimeout(function () {
-
-        switch (role) {
-
-            case "CEO":
-                window.location.href = "dashboard-ceo.html";
-                break;
-
-            case "Finance":
-                window.location.href = "dashboard-finance.html";
-                break;
-
-            case "Marketing":
-                window.location.href = "dashboard-marketing.html";
-                break;
-
-            case "Data Analyst":
-                window.location.href = "dashboard-analytics.html";
-                break;
-
-            case "IT Administrator":
-                window.location.href = "dashboard-it.html";
-                break;
-
-            case "Employee":
-                window.location.href = "dashboard-employee.html";
-                break;
-
-            default:
-                window.location.href = "index.html";
-        }
-
-    }, 1000);
-
+    setMessage('Signing in...', 'black');
+    login(formData);
+  });
 });

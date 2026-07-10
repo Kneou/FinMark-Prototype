@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    container_name: finmark-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: finmark
+    ports:
+      - '3306:3306'
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database/finmark.sql:/docker-entrypoint-initdb.d/finmark.sql:ro
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: finmark-php
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: finmark
+      DB_USER: root
+      DB_PASSWORD: root
+    volumes:
+      - .:/var/www/html:cached
+    ports:
+      - '8000:80'
+
+  order-service:
+    build:
+      context: ./services/order-service
+    container_name: finmark-order-service
+    depends_on:
+      - db
+    environment:
+      PORT: 3001
+      DB_HOST: db
+      DB_NAME: finmark
+      DB_USER: root
+      DB_PASSWORD: root
+      EVENTS_DIR: /usr/src/app/events
+    volumes:
+      - ./services/order-service:/usr/src/app:cached
+    ports:
+      - '3001:3001'
+    command: ['npm', 'start']
+
+volumes:
+  db-data:

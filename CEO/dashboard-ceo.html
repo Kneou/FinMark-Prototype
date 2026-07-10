@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>CEO Dashboard</title>
+
+<link rel="stylesheet" href="/css/styles.css">
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="sidebar">
+
+<h2>FinMark</h2>
+
+<ul>
+
+<li class="active"><a href="dashboard-ceo.html">🏠 Executive Dashboard</a></li>
+
+<li><a href="../Analytics/dashboard-analytics.html">📈 Company Performance</a></li>
+
+<li><a href="dashboard-orders.html">🧾 Orders</a></li>
+
+<li><a href="dashboard-service-packages.html">📦 Service Packages</a></li>
+
+<li>💰 Revenue</li>
+
+<li>👥 Customers</li>
+
+<li>📊 Reports</li>
+
+<li>⚙ Executive Settings</li>
+
+</ul>
+
+<button id="logoutBtn">Sign Out</button>
+
+</div>
+
+<div class="main-content">
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+<div>
+
+<h1>Chief Executive Officer Dashboard</h1>
+
+<p id="welcomeUser"></p>
+
+<p id="clock"></p>
+
+</div>
+
+<div>
+
+<h3>CEO</h3>
+
+<p>ceo@finmark.com</p>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Revenue</h3>
+
+<h2 id="revenue">Loading...</h2>
+
+<p>+12% this month</p>
+
+</div>
+
+<div class="card">
+
+<h3>Active Clients</h3>
+
+<h2 id="clients">Loading...</h2>
+
+<p>21 New Clients</p>
+
+</div>
+
+<div class="card">
+
+<h3>Orders Today</h3>
+
+<h2 id="orders">Loading...</h2>
+
+<p>Target: 3,000</p>
+
+</div>
+
+<div class="card">
+
+<h3>System Uptime</h3>
+
+<h2 id="uptime">Loading...</h2>
+
+<p>Excellent</p>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Business Overview</h2>
+
+<table>
+
+<tr>
+
+<td>Monthly Revenue</td>
+
+<td>₱18,500,000</td>
+
+</tr>
+
+<tr>
+
+<td>Projected Revenue</td>
+
+<td>₱20,000,000</td>
+
+</tr>
+
+<tr>
+
+<td>Customer Satisfaction</td>
+
+<td>95%</td>
+
+</tr>
+
+<tr>
+
+<td>Employees</td>
+
+<td>146</td>
+
+</tr>
+
+<tr>
+
+<td>System Availability</td>
+
+<td>99.8%</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="panel">
+
+<h2>Executive Notifications</h2>
+
+<ul>
+
+<li>📈 Revenue increased by 12% this month.</li>
+
+<li>👥 21 new SME clients joined FinMark.</li>
+
+<li>⚠ Database server reached 85% usage.</li>
+
+<li>✅ Security audit completed successfully.</li>
+
+<li>📊 Marketing campaign exceeded expectations.</li>
+
+</ul>
+
+</div>
+
+<div class="panel panel-grid">
+  <div class="panel panel-left">
+    <div class="panel-header">
+      <h2>Operations</h2>
+    </div>
+    <p>Use dedicated pages for managing orders and service packages.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+      <a class="primary-button" href="dashboard-orders.html">Go to Orders</a>
+      <a class="secondary-button" href="dashboard-service-packages.html">Go to Service Packages</a>
+    </div>
+  </div>
+  <div class="panel panel-right">
+    <div class="panel-header">
+      <h2>Summary</h2>
+    </div>
+    <ul>
+      <li>Orders page handles order creation, status updates, and deletion.</li>
+      <li>Service Packages page handles package catalog creation and management.</li>
+      <li>Executive dashboard stays focused on KPIs and overview data.</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/ceo-dashboard.js"></script>
+
+</body>
+
+</html>
+

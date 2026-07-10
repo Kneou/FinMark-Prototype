@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Packages | FinMark</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="dashboard-body">
+
+<div class="sidebar">
+    <h2>FinMark</h2>
+    <ul>
+        <li><a href="dashboard-ceo.html">🏠 Executive Dashboard</a></li>
+        <li><a href="../Analytics/dashboard-analytics.html">📈 Company Performance</a></li>
+        <li><a href="dashboard-orders.html">🧾 Orders</a></li>
+        <li class="active"><a href="dashboard-service-packages.html">📦 Service Packages</a></li>
+        <li><a href="../Finance/dashboard-finance.html">💰 Revenue</a></li>
+        <li><a href="../Employee/dashboard-employee.html">👥 Customers</a></li>
+    </ul>
+    <button id="logoutBtn">Sign Out</button>
+</div>
+
+<div class="main-content">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <div>
+            <h1>Service Packages</h1>
+            <p>Manage your available service offerings and package details.</p>
+        </div>
+        <div>
+            <h3>CEO</h3>
+            <p>ceo@finmark.com</p>
+        </div>
+    </div>
+
+    <div style="margin-bottom:20px;"><button id="backToDashboardBtn" type="button" class="secondary-button">← Back to Executive Dashboard</button></div>
+
+<div class="panel panel-grid">
+        <div class="panel panel-left">
+            <div class="panel-header">
+                <h2>Available Packages</h2>
+                <button id="refreshPackagesBtn" class="secondary-button">Refresh Packages</button>
+            </div>
+            <div id="packagesContainer">Loading packages…</div>
+        </div>
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <h2>Add New Service Package</h2>
+            </div>
+            <div class="order-form">
+                <label for="orderName">Service Name *</label>
+                <input id="orderName" type="text" placeholder="Financial Analysis Package" />
+
+                <label for="orderType">Service Type *</label>
+                <select id="orderType">
+                    <option value="">Select service type</option>
+                    <option value="Finance & Accounting">Finance & Accounting</option>
+                    <option value="Analytics & Reporting">Analytics & Reporting</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Marketing & Sales">Marketing & Sales</option>
+                </select>
+
+                <label for="industry">Industry *</label>
+                <select id="industry">
+                    <option value="">Select industry</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Manufacturing">Manufacturing</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Technology">Technology</option>
+                </select>
+
+                <label for="orderDescription">Description</label>
+                <textarea id="orderDescription" rows="4" placeholder="A brief description of this service package"></textarea>
+
+                <label for="keyFeatures">Key Features</label>
+                <textarea id="keyFeatures" rows="3" placeholder="List the main features"></textarea>
+
+                <label for="orderTotal">Price (PHP) *</label>
+                <input id="orderTotal" type="number" step="0.01" min="0.01" value="2399" />
+
+                <div class="order-row">
+                    <div class="order-row-item">
+                        <label for="orderStatus">Status *</label>
+                        <select id="orderStatus">
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="active">Active</option>
+                        </select>
+                    </div>
+                    <div class="order-row-item">
+                        <label for="orderDuration">Duration / Delivery</label>
+                        <input id="orderDuration" type="text" placeholder="4 days" />
+                    </div>
+                </div>
+
+                <div class="order-actions">
+                    <button id="cancelOrderBtn" type="button" class="secondary-button">Cancel</button>
+                    <button id="createOrderBtn" class="primary-button">Publish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/service-packages.js"></script>
+<script>
+  document.getElementById('backToDashboardBtn')?.addEventListener('click', () => {
+    window.location.href = './dashboard-ceo.html';
+  });
+</script>
+</body>
+</html>
